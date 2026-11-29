@@ -36,7 +36,7 @@ int main()
     double bottom = log(2 * abs(x / 2)) / log(3) ;
 
     double result;
-    res = top / bottom;
+    result = top / bottom;
     
     cout << result << endl;
     
