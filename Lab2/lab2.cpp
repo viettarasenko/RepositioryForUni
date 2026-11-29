@@ -33,7 +33,7 @@ int main()
     cin >> x;
     
     double top = 2 * pow(3, x - 2) * sqrt( exp(2*x) * abs( sin(angle + 2*x) ) );
-    double bottom = log(2 * abs(x / 2)) / log(3) ;
+    double bottom = log(2 * abs(x / 2)) / log(3);
 
     double result;
     result = top / bottom;
