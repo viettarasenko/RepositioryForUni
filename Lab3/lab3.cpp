@@ -118,7 +118,7 @@ void task_12()
     bool in_yellow_rhomb = (y >= -x - 2r && x<= -r && y <= 0 && ((x-(-r))*(x-(-r)) + (y-(-r))*(y-(-r)) >= r*r);
 
     // Загальний результат
-    if (in_yellow_circle|| in_yellow_rhomb) {
+    if (in_yellow_circle || in_yellow_rhomb) {
         cout << "The point (" << x << ", " << y << ") belongs to yellow spot." << endl;
     } else {
         cout << "The point (" << x << ", " << y << ") doesnt belong to yellow spot." << endl;
