@@ -92,36 +92,45 @@ void task_20()
     int n;
     double x, k;
     double S = 0;
+    double above_part;
+    double down_part;
 
     //комунікативний блок
     cout << "Enter x" << endl;
     cin >> x;
     
     //перевірка умови
-    if (fabs(-1 + cos(x)) >= 1)                                                                 //fabs is good for floatig numbers instead of abs
+   while (cin.fail() || fabs(-1 + cos(x)) >= 1)                                                                 //fabs is good for floatig numbers instead of abs
     {
-        cout << "The condition is not satisfied!" << endl;
-        return;
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Wrong input or condition is not satisfied! Enter x" << endl;
+        cin >> x;
     }
     
     //комунікативний блок
     cout << "Enter n (the number of terms to be calculated)" << endl;
     cin >> n;
     
-    if (cin.fail() || n <= 0)
+    while (cin.fail() || n <= 0)
     {
-        cout << "Wrong input!" << endl;
-        return;
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Wrong input! n >= 0" << endl;
+        cin >> n;
     }
-    
-    
     
     //підрахунок
     for (int k = 1; k <= n; k++) //why <=
     {
-        double above_part = pow(-1, k) * pow(-1 + cos(x), k);
-        double down_part = k;
+        down_part = k;
+        above_part = pow(-1, k) * pow(-1 + cos(x), k);
         S -= above_part/down_part;
+
+        if(k % 4 == 0)
+        {
+            cout << "Кожне значення четвертого елемента" << k << endl;
+        }
     }
     
     //виведення
