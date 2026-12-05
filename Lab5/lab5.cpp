@@ -84,10 +84,11 @@ void task_9()
     
 }
 
+
 void task_20()
 {
-    cout<<"***********20*************" << endl;
-    
+    cout << "***********20*************" << endl;
+
     //декларація
     int n;
     double x, k;
@@ -98,46 +99,48 @@ void task_20()
     //комунікативний блок
     cout << "Enter x" << endl;
     cin >> x;
-    
+
     //перевірка умови
-   while (cin.fail() || fabs(-1 + cos(x)) >= 1)                                                                 //fabs is good for floatig numbers instead of abs
+    while (cin.fail() || fabs(-1 + cos(x)) >= 1)
     {
         cin.clear();
         cin.ignore(1000, '\n');
         cout << "Wrong input or condition is not satisfied! Enter x" << endl;
         cin >> x;
     }
-    
+
     //комунікативний блок
     cout << "Enter n (the number of terms to be calculated)" << endl;
     cin >> n;
-    
+
     while (cin.fail() || n <= 0)
     {
         cin.clear();
         cin.ignore(1000, '\n');
-        cout << "Wrong input! n >= 0" << endl;
+        cout << "Wrong input! n > 0" << endl;
         cin >> n;
     }
-    
+
     //підрахунок
-    for (int k = 1; k <= n; k++) //why <=
+    for (int k = 1; k <= n; k++)
     {
         down_part = k;
         above_part = pow(-1, k) * pow(-1 + cos(x), k);
-        S -= above_part/down_part;
 
-        if(k % 4 == 0)
+        S -= above_part / down_part;
+
+        if (k % 4 == 0)
         {
-            cout << "Кожне значення четвертого елемента" << k << endl;
+            cout << "Every fourth element: "
+                 << -above_part / down_part << endl;
         }
     }
-    
+
     //виведення
     cout << "Machine is thinking. Probably it will have big thoughts." << endl;
-    cout << "Here is your sume: " << S << endl;
-
+    cout << "Here is your sum: " << S << endl;
 }
+
 
 void task_29()
 {
