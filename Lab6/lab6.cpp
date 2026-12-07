@@ -1,6 +1,7 @@
 //15 109
 #include <iostream>
 #include <cmath>
+#include <limits>
 
 using namespace std;
 
@@ -12,7 +13,7 @@ void Array_15();
 /* Дан масив розміру N. Після кожного негативного елемента масиву вставити
 елемент з нульовим значенням. */
 void Array_109();
-
+const int N = 50;
 int main()
 {
     int menu;
@@ -40,3 +41,102 @@ int main()
     return 0;
 }
 
+int input_positive_int(const string& prompt)
+{
+    int value;
+    while(true) 
+    {
+        cout << prompt;
+        cin >> value;
+        
+        if (cin.fail() || value <= 0)
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Error! n > 0" << endl;
+        } else
+        {
+            return value;
+        }
+    }
+}
+
+int input_int(const string& prompt)
+{
+    int value;
+    while(true) 
+    {
+        cout << prompt;
+        cin >> value;
+        
+        if (cin.fail() || value <= 0)
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Error! n must be integer" << endl;
+        } else
+        {
+            return value;
+        }
+    }
+}
+
+void input_array(int in_arr[N], int &in_n)
+{
+    in_n = input_positive_int("Count of elements: ");
+    for (int i = 0; i < in_n; i++)
+    {
+        in_arr[i] = input_int ("Element" + to_string(i + 1) + ": ");
+    }
+}
+
+void output_array(int out_arr[N], int &out_n)
+{
+    cout << "Array elements: " << endl;
+    for (int i = 0; i < out_n; i++)
+    {
+        cout << out_arr[i] << " ";
+    }
+    cout << endl;
+}
+
+void show_array_uneven( const int arr[N], const int n)
+{
+    int unEv_count = 0;
+    cout << endl << "Uneven array elements: " << endl;
+    
+    for (int i = 0; i <= n; i++) 
+    if (arr[i] % 2 != 0)
+    {
+        cout << arr[i] << " ";
+        unEv_count++;
+    }
+    
+    cout << endl;
+    return unEv_count;
+}
+
+
+void Array_15()
+{
+    //
+    int array[N]; //n is number of things in array 
+    int n, nep, par; //amount of elements
+    
+    //
+    input_array(array, n);
+    
+    //
+    output_array(array, n);
+    
+    //
+    nep = show_array_uneven(array, n);
+    
+    //
+    //par = show_array_even(array, n);
+}
+
+void Array_109()
+{
+    
+}
