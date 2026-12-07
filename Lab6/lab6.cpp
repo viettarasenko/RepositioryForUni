@@ -100,7 +100,7 @@ void output_array(int out_arr[N], int &out_n)
     cout << endl;
 }
 
-void show_array_uneven( const int arr[N], const int n)
+int show_array_uneven( const int arr[N], const int n)
 {
     int unEv_count = 0;
     cout << endl << "Uneven array elements: " << endl;
@@ -116,12 +116,28 @@ void show_array_uneven( const int arr[N], const int n)
     return unEv_count;
 }
 
+int show_array_even( const int arr[N], const int n)
+{
+    int unEv_count = 0;
+    cout << endl << "Uneven array elements: " << endl;
+    
+    for (int i = n - 1; i >= 0; i--) 
+    if (arr[i] % 2 == 0)
+    {
+        cout << arr[i] << " ";
+        unEv_count++;
+    }
+    
+    cout << endl;
+    return unEv_count;
+}
+
 
 void Array_15()
 {
     //
     int array[N]; //n is number of things in array 
-    int n, nep, par; //amount of elements
+    int n; //amount of elements
     
     //
     input_array(array, n);
@@ -130,10 +146,10 @@ void Array_15()
     output_array(array, n);
     
     //
-    nep = show_array_uneven(array, n);
+    show_array_uneven(array, n);
     
     //
-    //par = show_array_even(array, n);
+    show_array_even(array, n);
 }
 
 void Array_109()
