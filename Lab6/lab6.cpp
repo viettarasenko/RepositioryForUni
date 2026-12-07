@@ -105,7 +105,7 @@ int show_array_uneven( const int arr[N], const int n)
     int unEv_count = 0;
     cout << endl << "Uneven array elements: " << endl;
     
-    for (int i = 0; i <= n; i++) 
+    for (int i = 0; i < n; i++) 
     if (arr[i] % 2 != 0)
     {
         cout << arr[i] << " ";
@@ -135,6 +135,7 @@ int show_array_even( const int arr[N], const int n)
 
 void Array_15()
 {
+    cout << "**********Array15**********" << endl;
     //
     int array[N]; //n is number of things in array 
     int n; //amount of elements
@@ -154,5 +155,8 @@ void Array_15()
 
 void Array_109()
 {
+    cout << "**********Array109**********" << endl;
+    /* Дан масив розміру N. Після кожного негативного елемента масиву вставити
+елемент з нульовим значенням. */
     
 }
