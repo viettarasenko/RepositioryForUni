@@ -119,7 +119,7 @@ int show_array_uneven( const int arr[N], const int n)
 int show_array_even( const int arr[N], const int n)
 {
     int unEv_count = 0;
-    cout << endl << "Uneven array elements: " << endl;
+    cout << endl << "Even array elements: " << endl;
     
     for (int i = n - 1; i >= 0; i--) 
     if (arr[i] % 2 == 0)
