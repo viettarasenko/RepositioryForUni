@@ -139,26 +139,26 @@ void afterNegative(int out_zero_arr[N], int &n) //N - max amount of boxes we can
     
     while (i < n) //we going from first box that was pointed out to last box of array, from left to right
     {
-        if (out_zero_arr[i] < 0) // look in box, if i is less than zero, do that
+        if (out_zero_arr[i] < 0) // look in box, if there is a number less than zero, do that
         {
             if (n < N) // look if we have enough space to add something to array: filled boxes < how much we can fill
             {
                for (int k = n; k > i + 1; k--) 
                    // new int k that = n (last filled box), we are going from the end to start of array (k--) to not destroy next number of box
-                   // k > i + 1 - we 
+                   // k > i + 1 - look in every box from the end, if you see negative number in i + 1, STOP and do outzer...= 0
                {
-                out_zero_arr[k] = out_zero_arr[k - 1]; 
+                out_zero_arr[k] = out_zero_arr[k - 1]; //move to left
                }
+
+            out_zero_arr[i + 1] = 0; //put 0 zero in next box from current pointed out box
+            n++; // +1 filled box
+            i += 2; //пропускати out_zero_arr[i] < 0 та сам нуль
+            continue; //перехід на наступного кроку циклу
             }
-            
-            out_zero_arr[i + 1] = 0;
-            n++;
-            i += 2; //пропускати out_zero_arr[i] < 0 та сам нульовим
-            continue;
         } 
     }
-    i++;
-    output_array(out_zero_arr, n);
+    i++; //if while thing must not do anything, then point next box out
+    output_array(out_zero_arr, n); //write this down in consol
 }
 
 void Array_15()
