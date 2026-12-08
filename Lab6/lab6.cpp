@@ -132,18 +132,20 @@ int show_array_even( const int arr[N], const int n)
     return unEv_count;
 }
 
-void afterNegative(int out_zero_arr[N], int &n)
+void afterNegative(int out_zero_arr[N], int &n) //N - max amount of boxes we can fill, n - how much boxes are filled
 {
-    int i = 0;
+    int i = 0; //first box of array that we pointed out
     cout << "Array elements after transformation: " << endl;
     
-    while (i < n)
+    while (i < n) //we going from first box that was pointed out to last box of array, from left to right
     {
-        if (out_zero_arr[i] < 0)
+        if (out_zero_arr[i] < 0) // look in box, if i is less than zero, do that
         {
-            if (n < N)
+            if (n < N) // look if we have enough space to add something to array: filled boxes < how much we can fill
             {
-               for (int k = n; k > i + 1; k--)
+               for (int k = n; k > i + 1; k--) 
+                   // new int k that = n (last filled box), we are going from the end to start of array (k--) to not destroy next number of box
+                   // k > i + 1 - we 
                {
                 out_zero_arr[k] = out_zero_arr[k - 1]; 
                }
