@@ -69,7 +69,7 @@ int input_int(const string& prompt)
         cout << prompt;
         cin >> value;
         
-        if (cin.fail() || value <= 0)
+        if (cin.fail())
         {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -86,7 +86,7 @@ void input_array(int in_arr[N], int &in_n)
     in_n = input_positive_int("Count of elements: ");
     for (int i = 0; i < in_n; i++)
     {
-        in_arr[i] = input_int ("Element" + to_string(i + 1) + ": ");
+        in_arr[i] = input_int ("Element " + to_string(i + 1) + ": ");
     }
 }
 
@@ -132,6 +132,25 @@ int show_array_even( const int arr[N], const int n)
     return unEv_count;
 }
 
+void afterNegative(int out_zero_arr[N], int &n)
+{
+    int i = 0;
+    cout << "Array elements after transformation: " << endl;
+    
+    while (i < n)
+    {
+        if (out_zero_arr[i] < 0)
+        {
+            for (int k = i; k = n - 1; k++)
+            {
+                out_zero_arr[k] = out_zero_arr[k + 1];
+            }
+            
+            out_zero_arr[i + 1] = 0;
+        } else
+        out_zero_arr[i] = i;
+    }
+}
 
 void Array_15()
 {
@@ -155,8 +174,16 @@ void Array_15()
 
 void Array_109()
 {
-    cout << "**********Array109**********" << endl;
     /* Дан масив розміру N. Після кожного негативного елемента масиву вставити
-елемент з нульовим значенням. */
+    елемент з нульовим значенням. */
+    cout << "**********Array109**********" << endl;
     
+    int arr[N];
+    int n2;
+    
+    input_array(arr, n2);
+    
+    output_array(arr, n2);
+    
+    afterNegative(arr, n2);
 }
