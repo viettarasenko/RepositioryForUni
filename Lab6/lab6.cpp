@@ -49,7 +49,7 @@ int input_positive_int(const string& prompt)
         cout << prompt;
         cin >> value;
         
-        if (cin.fail() || value <= 0)
+        if (cin.fail() || value <= 0 || value > N)
         {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -105,7 +105,7 @@ int show_array_uneven( const int arr[N], const int n)
     int unEv_count = 0;
     cout << endl << "Uneven array elements: " << endl;
     
-    for (int i = 0; i < n; i++) 
+    for (int i = 0; i < n; i++) //method with moveing from start to end
     if (arr[i] % 2 != 0)
     {
         cout << arr[i] << " ";
@@ -116,12 +116,15 @@ int show_array_uneven( const int arr[N], const int n)
     return unEv_count;
 }
 
-int show_array_even( const int arr[N], const int n)
+int show_array_even( const int arr[N], const int n) //method with moveing from end to start
 {
     int unEv_count = 0;
     cout << endl << "Even array elements: " << endl;
     
     for (int i = n - 1; i >= 0; i--) 
+        //i = n - 1 - we stay on last filled box
+        //move till our box is with number 0
+        //i-- means we move from the end to start of array
     if (arr[i] % 2 == 0)
     {
         cout << arr[i] << " ";
@@ -156,28 +159,29 @@ void afterNegative(int out_zero_arr[N], int &n) //N - max amount of boxes we can
             continue; //перехід на наступного кроку циклу
             }
         } 
+        
+        i++; //if while thing must not do anything, then point next box out
     }
-    i++; //if while thing must not do anything, then point next box out
-    output_array(out_zero_arr, n); //write this down in consol
+    output_array(out_zero_arr, n); //write this down in consol if you done with loop 
 }
 
 void Array_15()
 {
     cout << "**********Array15**********" << endl;
-    //
+    //декларація
     int array[N]; //n is number of things in array 
     int n; //amount of elements
     
-    //
+    //введення
     input_array(array, n);
     
-    //
+    //виведення
     output_array(array, n);
     
-    //
+    //показати непарні числа за зростанням номерів
     show_array_uneven(array, n);
     
-    //
+    //показати парні числа за спаданням номерів
     show_array_even(array, n);
 }
 
@@ -186,11 +190,13 @@ void Array_109()
     /* Дан масив розміру N. Після кожного негативного елемента масиву вставити
     елемент з нульовим значенням. */
     cout << "**********Array109**********" << endl;
-    
+    //декларація
     int arr[N];
     int n2;
     
+    //введення
     input_array(arr, n2);
     
+    //виведення з нулями після від'ємних чисел
     afterNegative(arr, n2);
 }
