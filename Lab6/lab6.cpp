@@ -141,15 +141,22 @@ void afterNegative(int out_zero_arr[N], int &n)
     {
         if (out_zero_arr[i] < 0)
         {
-            for (int k = i; k = n - 1; k++)
+            if (n < N)
             {
-                out_zero_arr[k] = out_zero_arr[k + 1];
+               for (int k = n; k > i + 1; k--)
+               {
+                out_zero_arr[k] = out_zero_arr[k - 1]; 
+               }
             }
             
             out_zero_arr[i + 1] = 0;
-        } else
-        out_zero_arr[i] = i;
+            n++;
+            i += 2; //пропускати out_zero_arr[i] < 0 та сам нульовим
+            continue;
+        } 
     }
+    i++;
+    output_array(out_zero_arr, n);
 }
 
 void Array_15()
@@ -182,8 +189,6 @@ void Array_109()
     int n2;
     
     input_array(arr, n2);
-    
-    output_array(arr, n2);
     
     afterNegative(arr, n2);
 }
