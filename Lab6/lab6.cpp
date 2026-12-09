@@ -106,7 +106,7 @@ int show_array_uneven( const int arr[N], const int n)
     cout << endl << "Uneven array elements: " << endl;
     
     for (int i = 0; i < n; i++) //method with moveing from start to end
-    if (arr[i + 1] % 2 != 0)
+    if ((i + 1) % 2 != 0)
     {
         cout << arr[i] << " ";
         unEv_count++;
@@ -125,7 +125,7 @@ int show_array_even( const int arr[N], const int n) //method with moveing from e
         //i = n - 1 - we stay on last filled box
         //move till our box is with number 0
         //i-- means we move from the end to start of array
-    if (arr[i + 1] % 2 == 0)
+    if ((i + 1) % 2 == 0)
     {
         cout << arr[i] << " ";
         unEv_count++;
